@@ -124,6 +124,7 @@
       <div class="settings">
         <label><span data-i18n="settings.hp"></span> <input id="hp" type="range" min="100" max="2000" step="50" value="1000"><output id="hp-out">1000</output></label>
         <label><span data-i18n="settings.sensitivity"></span> <input id="sens" type="range" min="0.2" max="3" step="0.05" value="1"></label>
+        <label><span data-i18n="settings.adsSensitivity"></span> <input id="ads-sens" type="range" min="0.2" max="3" step="0.05" value="1"></label>
         <label class="check"><input type="checkbox" id="invert"> <span data-i18n="settings.invertY"></span></label>
         <label><span data-i18n="settings.master"></span> <input id="vol-master" type="range" min="0" max="100" value="80"></label>
         <label><span data-i18n="settings.sfx"></span> <input id="vol-sfx" type="range" min="0" max="100" value="90"></label>
@@ -170,6 +171,7 @@
         </div>
         <label><span data-i18n="settings.hp"></span><input id="p-hp" type="range" min="100" max="2000" step="50"><output id="p-hp-out"></output></label>
         <label><span data-i18n="settings.sensitivity"></span><input id="p-sens" type="range" min="0.2" max="3" step="0.05"><output id="p-sens-out"></output></label>
+        <label><span data-i18n="settings.adsSensitivity"></span><input id="p-ads-sens" type="range" min="0.2" max="3" step="0.05"><output id="p-ads-sens-out"></output></label>
         <label class="check"><input type="checkbox" id="p-invert"><span data-i18n="settings.invertY"></span></label>
       </section>
       <section>
@@ -201,6 +203,15 @@
     <div class="result-kicker" id="result-kicker"></div>
     <h2 id="result-title"></h2>
     <p class="result-detail" id="result-detail"></p>
+    <div id="result-highlights" hidden>
+      <div class="highlight-head"><b data-i18n="highlight.title"></b><span id="highlight-note"></span></div>
+      <video id="highlight-video" controls playsinline muted></video>
+      <div id="highlight-tabs"></div>
+      <div class="result-actions highlight-actions">
+        <button type="button" class="btn ghost" id="highlight-download" data-i18n="highlight.download"></button>
+        <button type="button" class="btn ghost" id="highlight-share" data-i18n="highlight.share"></button>
+      </div>
+    </div>
     <div class="result-table" id="result-table"></div>
     <div class="result-actions">
       <button type="button" class="btn" id="again" data-i18n="ui.again"></button>

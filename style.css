@@ -835,3 +835,70 @@ html.virtual-pointer-lock, html.virtual-pointer-lock body, html.virtual-pointer-
 
 /* Frame readout in the pause sheet: what the renderer is actually doing this second. */
 .pause-perf { margin: 6px 0 0; font-size: 11px; letter-spacing: 0.08em; color: #6f7f8a; }
+
+/* Training range keeps the firing line clear and replaces battlefield panels with hit data. */
+#hud.training #teamscore,
+#hud.training #flagline,
+#hud.training #ab-bars,
+#hud.training #ab-nodes,
+#hud.training #minimap,
+#hud.training #hyjal-powers {
+  display: none !important;
+}
+#hud.training #objective { min-width: 440px; }
+#hud.training #feed { top: 14px; }
+#hud.training #obj-extra { color: #d9c58e; }
+
+/* Recorded highlight clips sit inside the result sheet and use the same visual language. */
+.result-frame {
+  width: min(760px, 94vw);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+#result-highlights {
+  margin: 2px 0 16px;
+  padding: 10px 12px 12px;
+  background: rgba(5, 7, 10, 0.55);
+  border: 1px solid rgba(232, 196, 106, 0.18);
+}
+.highlight-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 8px;
+  text-align: left;
+}
+.highlight-head b {
+  font-family: 'WoWMorph', serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #f1dfb2;
+}
+.highlight-head span { font-size: 11px; color: #a99b7f; }
+#highlight-video {
+  display: block;
+  width: min(100%, 540px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 9px;
+  background: #000;
+  border: 1px solid #4a4030;
+}
+#highlight-tabs { display: flex; justify-content: center; gap: 6px; margin-bottom: 9px; }
+#highlight-tabs button {
+  font: inherit;
+  font-size: 11px;
+  padding: 3px 10px;
+  color: #9a8d74;
+  background: rgba(10, 12, 14, 0.72);
+  border: 1px solid #4a4030;
+  border-radius: 2px;
+  cursor: pointer;
+}
+#highlight-tabs button[aria-pressed="true"] {
+  color: #ffe9b7;
+  border-color: var(--gold);
+  background: rgba(70, 54, 24, 0.6);
+}
+.highlight-actions { margin-top: 2px; }
