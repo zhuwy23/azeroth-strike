@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>艾泽拉斯反恐精英</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0f14'/%3E%3Cpath d='M8 2l4 6-4 6-4-6z' fill='%23e8c46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="scope" hidden><div class="scope-mask"></div><div class="scope-cross"></div><div class="scope-info" id="scope-info"></div></div>
+<div id="vignette"></div>
+<div id="prep" hidden><b id="prep-num">5</b><span data-i18n="ui.ready"></span></div>
+
+<div id="hud" hidden>
+  <div id="crosshair"><span class="ch ch-t"></span><span class="ch ch-b"></span><span class="ch ch-l"></span><span class="ch ch-r"></span><i class="ch-dot"></i></div>
+  <div id="hitmarker"></div>
+  <div id="nameplates"></div>
+
+  <section id="objective">
+    <div class="obj-title"><b id="obj-mode">海加尔之战</b><em id="obj-sub">无限火力</em></div>
+    <div class="obj-line"><span id="obj-text">准备防守</span><span id="obj-timer"></span></div>
+    <div class="bar core-bar" id="core-bar"><i id="core-fill"></i><span id="core-label">营地核心</span></div>
+    <div class="obj-extra" id="obj-extra"></div>
+  </section>
+
+  <section id="teamscore">
+    <div class="side alliance"><span class="crest" data-crest="alliance"></span><b id="score-alliance">0</b></div>
+    <div class="side horde"><b id="score-horde">0</b><span class="crest" data-crest="horde"></span></div>
+    <div class="score-mode" id="score-mode">夺旗</div>
+  </section>
+  <section id="flagline" hidden>
+    <span id="flag-alliance"></span>
+    <span id="flag-horde"></span>
+  </section>
+  <section id="ab-bars" hidden>
+    <div class="res a"><i id="ab-fill-alliance"></i><b id="ab-label-alliance">联盟 0 / 1500</b><small id="ab-owned-alliance">0 个资源点</small></div>
+    <div class="res h"><i id="ab-fill-horde"></i><b id="ab-label-horde">部落 0 / 1500</b><small id="ab-owned-horde">0 个资源点</small></div>
+  </section>
+  <section id="ab-nodes" hidden></section>
+
+  <section id="minimap"><canvas id="minimap-canvas" width="420" height="420"></canvas></section>
+  <section id="hyjal-powers" hidden></section>
+
+  <section id="vitals">
+    <div class="vital-name"><span class="crest small" id="vital-crest"></span><b id="vital-name">你</b></div>
+    <div class="bar hp-bar"><i id="hp-fill"></i><span id="hp-label">100</span></div>
+    <div class="vital-status" id="vital-status"></div>
+    <div id="haste" hidden><img src="./assets/ui/icon-speed.webp" alt=""><span id="haste-label">加速</span></div>
+  </section>
+
+  <section id="ammo">
+    <div class="ammo-main"><b id="ammo-mag">30</b><span id="ammo-reserve">/ 120</span></div>
+    <div class="ammo-weapon" id="ammo-weapon">步枪</div>
+    <div class="weapon-slots" id="weapon-slots"></div>
+    <div class="reload-bar" id="reload-bar"><i id="reload-fill"></i></div>
+  </section>
+
+  <div id="buffbar"></div>
+  <div id="feed"></div>
+  <div id="banners"></div>
+  <div id="toast"></div>
+  <div id="carry" hidden></div>
+  <div id="channel"><div class="channel-ring" id="channel-ring"></div><span id="channel-label"></span></div>
+  <div id="deathnote" hidden><b></b><span id="deathnote-sub"></span></div>
+  <div id="hint"></div>
+</div>
+
+<div id="menu">
+  <div class="menu-frame">
+    <header class="menu-head">
+      <div class="eyebrow">AZEROTH STRIKE</div>
+      <h1 data-i18n="ui.title"></h1>
+      <p class="tagline" data-i18n="ui.tagline"></p>
+    </header>
+    <div class="menu-body">
+      <aside class="faction-pick">
+        <div class="faction-label" data-i18n="ui.faction"></div>
+        <button type="button" class="faction" data-faction="alliance">
+          <span class="crest" data-crest="alliance"></span>
+          <b data-i18n="team.alliance"></b>
+          <em data-i18n="ui.human"></em>
+        </button>
+        <button type="button" class="faction" data-faction="horde">
+          <span class="crest" data-crest="horde"></span>
+          <b data-i18n="team.horde"></b>
+          <em data-i18n="ui.orc"></em>
+        </button>
+      </aside>
+      <div class="modes">
+        <div class="mode-row" id="mode-row-top"></div>
+        <div class="mode-row" id="mode-row-bottom"></div>
+      </div>
+    </div>
+    <div class="match-options">
+      <div class="opt-group" data-opt="difficulty">
+        <span data-i18n="menu.bots"></span>
+        <button type="button" data-value="easy" data-i18n="menu.easy"></button>
+        <button type="button" data-value="normal" data-i18n="menu.normal"></button>
+        <button type="button" data-value="hard" data-i18n="menu.hard"></button>
+      </div>
+      <div class="opt-group" data-opt="teamSize">
+        <span data-i18n="menu.size"></span>
+        <button type="button" data-value="0" data-i18n="menu.sizeStd"></button>
+        <button type="button" data-value="5">5</button>
+        <button type="button" data-value="8">8</button>
+      </div>
+      <div class="opt-group" data-opt="quality">
+        <span data-i18n="menu.quality"></span>
+        <button type="button" data-value="high" data-i18n="menu.qualityHigh"></button>
+        <button type="button" data-value="dynamic" data-i18n="menu.qualityDynamic"></button>
+        <button type="button" data-value="smooth" data-i18n="menu.qualitySmooth"></button>
+      </div>
+      <div class="opt-group" data-opt="view">
+        <span data-i18n="menu.view"></span>
+        <button type="button" data-value="third" data-i18n="menu.third"></button>
+        <button type="button" data-value="first" data-i18n="menu.first"></button>
+      </div>
+    </div>
+    <footer class="menu-foot">
+      <div class="controls-hint" data-i18n="menu.controls"></div>
+      <div class="settings">
+        <label><span data-i18n="settings.hp"></span> <input id="hp" type="range" min="100" max="2000" step="50" value="1000"><output id="hp-out">1000</output></label>
+        <label><span data-i18n="settings.sensitivity"></span> <input id="sens" type="range" min="0.2" max="3" step="0.05" value="1"></label>
+        <label class="check"><input type="checkbox" id="invert"> <span data-i18n="settings.invertY"></span></label>
+        <label><span data-i18n="settings.master"></span> <input id="vol-master" type="range" min="0" max="100" value="80"></label>
+        <label><span data-i18n="settings.sfx"></span> <input id="vol-sfx" type="range" min="0" max="100" value="90"></label>
+        <label><span data-i18n="settings.music"></span> <input id="vol-music" type="range" min="0" max="100" value="40"></label>
+        <label><span data-i18n="ui.language"></span>
+          <select id="lang">
+            <option value="zh">简体中文</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="autopilot"> <span data-i18n="ui.autoPilot"></span></label>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div id="loading" hidden>
+  <div class="loading-frame">
+    <div class="loading-title" id="loading-label"></div>
+    <div class="bar"><i id="loading-fill"></i></div>
+    <div class="loading-note" id="loading-note" data-i18n="ui.loadNote"></div>
+    <div class="loading-tip" id="loading-tip"></div>
+  </div>
+</div>
+
+<div id="scoreboard" hidden></div>
+
+<div id="pause" hidden>
+  <div class="pause-frame">
+    <h2 data-i18n="settings.title"></h2>
+    <div class="pause-cols">
+      <section>
+        <h3 data-i18n="settings.controls"></h3>
+        <div class="row seg" id="p-view">
+          <span data-i18n="menu.view"></span>
+          <button type="button" data-value="third" data-i18n="menu.third"></button>
+          <button type="button" data-value="first" data-i18n="menu.first"></button>
+        </div>
+        <div class="row seg" id="p-quality">
+          <span data-i18n="menu.quality"></span>
+          <button type="button" data-value="high" data-i18n="menu.qualityHigh"></button>
+          <button type="button" data-value="dynamic" data-i18n="menu.qualityDynamic"></button>
+          <button type="button" data-value="smooth" data-i18n="menu.qualitySmooth"></button>
+        </div>
+        <label><span data-i18n="settings.hp"></span><input id="p-hp" type="range" min="100" max="2000" step="50"><output id="p-hp-out"></output></label>
+        <label><span data-i18n="settings.sensitivity"></span><input id="p-sens" type="range" min="0.2" max="3" step="0.05"><output id="p-sens-out"></output></label>
+        <label class="check"><input type="checkbox" id="p-invert"><span data-i18n="settings.invertY"></span></label>
+      </section>
+      <section>
+        <h3 data-i18n="settings.audio"></h3>
+        <label><span data-i18n="settings.master"></span><input id="p-vol-master" type="range" min="0" max="100"></label>
+        <label><span data-i18n="settings.sfx"></span><input id="p-vol-sfx" type="range" min="0" max="100"></label>
+        <label><span data-i18n="settings.music"></span><input id="p-vol-music" type="range" min="0" max="100"></label>
+        <label class="check"><input type="checkbox" id="p-mute"><span data-i18n="settings.mute"></span></label>
+        <label><span data-i18n="menu.lang"></span>
+          <select id="p-lang">
+            <option value="zh">简体中文</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+      </section>
+    </div>
+    <div class="pause-actions">
+      <button type="button" class="btn" id="resume" data-i18n="settings.resume"></button>
+      <button type="button" class="btn ghost" id="restart" data-i18n="settings.restart"></button>
+      <button type="button" class="btn ghost" id="quit" data-i18n="end.menu"></button>
+    </div>
+    <p class="pause-hint" data-i18n="settings.hint"></p>
+    <p class="pause-perf" id="pause-perf"></p>
+  </div>
+</div>
+
+<div id="result" hidden>
+  <div class="result-frame">
+    <div class="result-kicker" id="result-kicker"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-detail" id="result-detail"></p>
+    <div class="result-table" id="result-table"></div>
+    <div class="result-actions">
+      <button type="button" class="btn" id="again" data-i18n="ui.again"></button>
+      <button type="button" class="btn ghost" id="to-menu" data-i18n="ui.toMenu"></button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
