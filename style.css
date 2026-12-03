@@ -937,3 +937,36 @@ html.virtual-pointer-lock, html.virtual-pointer-lock body, html.virtual-pointer-
 .pwa-bar { height: 4px; background: rgba(0, 0, 0, 0.55); overflow: hidden; }
 .pwa-bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #9c7830, #e8c46a); }
 #pwa-detail, #p-pwa-detail { color: #9a8d74; }
+
+
+#cast-charge {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 34px);
+  transform: translateX(-50%);
+  width: 150px;
+  text-align: center;
+  pointer-events: none;
+}
+#cast-charge .cast-track {
+  height: 5px;
+  overflow: hidden;
+  background: rgba(8, 5, 3, 0.75);
+  border: 1px solid rgba(255, 166, 72, 0.65);
+  box-shadow: 0 0 12px rgba(255, 82, 22, 0.28);
+}
+#cast-charge .cast-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #b3260f, #ff6a1a 58%, #ffe4a0);
+  box-shadow: 0 0 10px rgba(255, 114, 34, 0.8);
+}
+#cast-charge span {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #ffc36e;
+  text-shadow: 0 1px 4px #000, 0 0 8px rgba(255, 86, 22, 0.65);
+}

@@ -1,21 +1,21 @@
 {
-  "release": "b7e3afd8bc6fa35093ee143d1093955fbad40cf59525e7de9864a1460f3566db",
-  "source_sha256": "b7e3afd8bc6fa35093ee143d1093955fbad40cf59525e7de9864a1460f3566db",
+  "release": "71b1e95d86deb43f7a55f623e41d32f0ab8c5228ce3ce561748cb807b11d9fe3",
+  "source_sha256": "71b1e95d86deb43f7a55f623e41d32f0ab8c5228ce3ce561748cb807b11d9fe3",
   "files": [
     {
       "path": "app.js",
-      "sha256": "f690e624c6980f6067420848c2f4cffd4eb5628a73dba20d8b5eeeaec86f5725",
-      "bytes": 5276994
+      "sha256": "eee947c1fb55be0515ece68321703e16deb239f947a4a580b288d4e653e19f70",
+      "bytes": 5284947
     },
     {
       "path": "index.html",
-      "sha256": "8206ad2e0184c2efc88a4b15e21ab44079ff4c9f41a589cff6684121eb8640af",
-      "bytes": 12348
+      "sha256": "3c93bfb1e0531658c15e077c418f8c1d8987112971b05537910cb0cf014e2618",
+      "bytes": 12467
     },
     {
       "path": "style.css",
-      "sha256": "719a011950f82974171b12c04bd045e3ab8a1dfb31b51ea57a14a5c52e27b301",
-      "bytes": 30491
+      "sha256": "da0a3657e3328e3cd5e611bf0efa68e69b1cb48550b03dac156db06a51390c6b",
+      "bytes": 31243
     },
     {
       "path": "LICENSE",
@@ -6074,7 +6074,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "28d23fa31a70fea4da0a7779121515bf423e1f6868c04a70619bd5e976174b46",
+      "sha256": "a48b6437fd11454eca42e4d2a4571ce78e55a8749e500b7f3518a8c268ea4b59",
       "bytes": 3421
     }
   ],
