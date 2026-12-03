@@ -1,11 +1,11 @@
 {
-  "release": "71b1e95d86deb43f7a55f623e41d32f0ab8c5228ce3ce561748cb807b11d9fe3",
-  "source_sha256": "71b1e95d86deb43f7a55f623e41d32f0ab8c5228ce3ce561748cb807b11d9fe3",
+  "release": "bfeeafa342f60c823a2df0d4ba758de572aaa7d2e60a1b265854fe81774ed1ef",
+  "source_sha256": "bfeeafa342f60c823a2df0d4ba758de572aaa7d2e60a1b265854fe81774ed1ef",
   "files": [
     {
       "path": "app.js",
-      "sha256": "eee947c1fb55be0515ece68321703e16deb239f947a4a580b288d4e653e19f70",
-      "bytes": 5284947
+      "sha256": "c061594dc1da5704d3880dc4c1bdb736057c24dc75fdd556792a84916df2e864",
+      "bytes": 5285143
     },
     {
       "path": "index.html",
@@ -6074,7 +6074,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "a48b6437fd11454eca42e4d2a4571ce78e55a8749e500b7f3518a8c268ea4b59",
+      "sha256": "e56dae61fb9505af2b3c4bdc8c49a8a37004e821d71e4287b377986578e23a40",
       "bytes": 3421
     }
   ],
