@@ -1,20 +1,21 @@
 {
-  "source_sha256": "7f444424b52eee12ce80d0188f3c0857c125d1149fd79cb2d4b492c422588722",
+  "release": "b2cd25ceab943618c8d2175fcb8df7c2c5122813feebea1e4183735d4239e667",
+  "source_sha256": "b2cd25ceab943618c8d2175fcb8df7c2c5122813feebea1e4183735d4239e667",
   "files": [
     {
       "path": "app.js",
-      "sha256": "d86f9359b49c4283b07880d602e16642373458f68e233c10a70bf4dd81b721c8",
-      "bytes": 5270873
+      "sha256": "5bf100322c35c0ed04bb4992aaeedcd8c2fe420340665e532b9eee2f3419260e",
+      "bytes": 5276978
     },
     {
       "path": "index.html",
-      "sha256": "765e44bd6b8cb851929ec17f49e952c1d4b2fb0c1540bbd72403326cb48bf1a5",
-      "bytes": 11385
+      "sha256": "8206ad2e0184c2efc88a4b15e21ab44079ff4c9f41a589cff6684121eb8640af",
+      "bytes": 12348
     },
     {
       "path": "style.css",
-      "sha256": "38141184a281d194e56ef5d919f0f9e0b57f2189558b492bee6220c8f570061a",
-      "bytes": 29482
+      "sha256": "719a011950f82974171b12c04bd045e3ab8a1dfb31b51ea57a14a5c52e27b301",
+      "bytes": 30491
     },
     {
       "path": "LICENSE",
@@ -6060,6 +6061,21 @@
       "path": "assets/weapons/wand/wand_1h_standard_a_02light.png",
       "sha256": "17b91737b9be2b73b758401254651e22faa193b11d4a5d74244daef0882f7c54",
       "bytes": 5279
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "2a9d875d4eab244b91c2b0ae58a965fbdefe0b3418440606ac9747e969b71519",
+      "bytes": 478
+    },
+    {
+      "path": "icon.svg",
+      "sha256": "d80f10cd6f91248f6bb8da1d89a000b4ee9d7af38d1bb9354abe5bc4621777ad",
+      "bytes": 317
+    },
+    {
+      "path": "sw.js",
+      "sha256": "cb8cf1c12cf0f35a2f0f5bab4b40baa28df0c89717546ef13a5533c6b7e08116",
+      "bytes": 3421
     }
   ],
   "runtime": "not_run"

@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
 <title>艾泽拉斯反恐精英</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0f14'/%3E%3Cpath d='M8 2l4 6-4 6-4-6z' fill='%23e8c46a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./style.css">
@@ -137,6 +140,13 @@
         </label>
         <label class="check"><input type="checkbox" id="autopilot"> <span data-i18n="ui.autoPilot"></span></label>
       </div>
+      <div class="pwa-row">
+        <span id="pwa-status" data-i18n="pwa.offline"></span>
+        <div class="pwa-bar"><i id="pwa-fill"></i></div>
+        <span id="pwa-detail"></span>
+        <button type="button" class="ghost" id="pwa-update" hidden data-i18n="pwa.reload"></button>
+        <button type="button" class="ghost" id="pwa-clear" data-i18n="pwa.clear"></button>
+      </div>
     </footer>
   </div>
 </div>
@@ -186,6 +196,13 @@
             <option value="en">English</option>
           </select>
         </label>
+        <div class="pwa-row compact">
+          <span id="p-pwa-status" data-i18n="pwa.offline"></span>
+          <div class="pwa-bar"><i id="p-pwa-fill"></i></div>
+          <span id="p-pwa-detail"></span>
+          <button type="button" class="ghost" id="p-pwa-update" hidden data-i18n="pwa.reload"></button>
+          <button type="button" class="ghost" id="p-pwa-clear" data-i18n="pwa.clear"></button>
+        </div>
       </section>
     </div>
     <div class="pause-actions">

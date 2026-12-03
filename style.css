@@ -902,3 +902,38 @@ html.virtual-pointer-lock, html.virtual-pointer-lock body, html.virtual-pointer-
   background: rgba(70, 54, 24, 0.6);
 }
 .highlight-actions { margin-top: 2px; }
+
+
+/* Offline resource status shares the menu and pause settings surfaces. */
+.pwa-row {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: auto minmax(100px, 220px) minmax(160px, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(232, 196, 106, 0.12);
+  font-size: 11px;
+}
+.pwa-row.compact {
+  grid-template-columns: auto minmax(80px, 1fr) auto auto;
+  margin-top: 8px;
+}
+.pwa-row.compact #p-pwa-detail {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  line-height: 1.35;
+}
+.pwa-row button {
+  font: inherit;
+  padding: 2px 8px;
+  color: #c9b98e;
+  background: rgba(10, 12, 14, 0.72);
+  border: 1px solid #4a4030;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.pwa-row button:hover { color: #ffe9b7; border-color: var(--gold); }
+.pwa-bar { height: 4px; background: rgba(0, 0, 0, 0.55); overflow: hidden; }
+.pwa-bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #9c7830, #e8c46a); }
+#pwa-detail, #p-pwa-detail { color: #9a8d74; }

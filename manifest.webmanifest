@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Azeroth Strike",
+  "short_name": "Azeroth Strike",
+  "description": "World of Warcraft battleground-inspired first-person shooter.",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#080a0d",
+  "theme_color": "#0b0f14",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
