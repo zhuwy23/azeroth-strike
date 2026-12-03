@@ -1,4 +1,4 @@
-const RELEASE = 'b74e1ef289808db67ecca68623c90d9b0288c85655d5b26521096222fcd81707';
+const RELEASE = '156a5451e0fc7be84a87d137ed32dc9b7e34d87fcb3cef99ccd14db1c1b8701b';
 const CACHE_PREFIX = 'azeroth-strike-';
 const CACHE_NAME = `${CACHE_PREFIX}${RELEASE}`;
 const SHELL = [
